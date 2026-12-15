@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="title">
+<title id="title">PRISMA Skills · Evaluación de IA en educación</title>
+
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#111416"/><stop offset="0.56" stop-color="#0d1012"/><stop offset="1" stop-color="#171d22"/>
+  </linearGradient>
+  <radialGradient id="ambient">
+    <stop stop-color="#28414d" stop-opacity=".66"/><stop offset="1" stop-color="#101419" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="front" x2=".76" y2="1">
+    <stop stop-color="#e4f6ff" stop-opacity=".68"/><stop offset=".27" stop-color="#4f6778" stop-opacity=".45"/>
+    <stop offset=".58" stop-color="#202d38" stop-opacity=".76"/><stop offset="1" stop-color="#64786e" stop-opacity=".52"/>
+  </linearGradient>
+  <linearGradient id="side" x1=".2" y1=".2" x2="1" y2=".8">
+    <stop stop-color="#678cb0" stop-opacity=".33"/><stop offset=".58" stop-color="#111822" stop-opacity=".91"/><stop offset="1" stop-color="#b1cad3" stop-opacity=".71"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".1" y1=".16" x2=".86" y2=".8">
+    <stop stop-color="#647889" stop-opacity=".13"/><stop offset=".51" stop-color="#eff0d4" stop-opacity=".69"/><stop offset=".57" stop-color="#768c91" stop-opacity=".40"/><stop offset="1" stop-color="#29263d" stop-opacity=".7"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" x2="1">
+    <stop stop-color="#d9f2ff" stop-opacity="0"/><stop offset=".64" stop-color="#e9fcfe" stop-opacity=".7"/><stop offset="1" stop-color="#d1e8fa" stop-opacity=".95"/>
+  </linearGradient>
+  <linearGradient id="spectrum" x1="0" x2="1">
+    <stop stop-color="#eaf9ff"/><stop offset=".25" stop-color="#89c7ef"/><stop offset=".51" stop-color="#697aef"/><stop offset=".72" stop-color="#987ab5"/><stop offset=".90" stop-color="#f6ae93"/><stop offset="1" stop-color="#ff5c46" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="edge" x2=".5" y2="1">
+    <stop stop-color="#d7e4f5" stop-opacity=".89"/><stop offset=".35" stop-color="#c4d9e4" stop-opacity=".3"/><stop offset="1" stop-color="#9bd1e2" stop-opacity=".56"/>
+  </linearGradient>
+  <filter id="glow" x="-30%" y="-40%" width="160%" height="180%">
+    <feGaussianBlur stdDeviation="6"/>
+  </filter>
+</defs>
+
+<rect width="1280" height="400" fill="url(#bg)"/>
+<path d="M66 362 H1214" stroke="#94a6b5" opacity=".17"/>
+<g transform="translate(705 -17) scale(1.06)">
+<g>
+  <ellipse cx="284" cy="205" rx="323" ry="250" fill="url(#ambient)"/>
+  <path d="M-136 297 L205 205 L205 211Z" fill="url(#beam)" opacity=".30" filter="url(#glow)"/>
+  <path d="M-125 299 L219 202 L215 205Z" fill="url(#beam)" opacity=".73"/>
+  <path d="M280 220 L629 117 L637 170 L285 228Z" fill="url(#spectrum)" opacity=".19" filter="url(#glow)"/>
+  <path d="M285 222 L637 136 L637 163 L285 228Z" fill="url(#spectrum)" opacity=".45"/>
+  <path d="M285 224 L610 124 M289 228 L641 174" stroke="url(#spectrum)" stroke-width="1.1" opacity=".52"/>
+  <path d="M288 68 L340 104 L458 311 L176 351 L133 301Z" fill="#0b0e15" opacity=".87"/>
+  <path d="M288 68 L133 301 L405 311Z" fill="url(#front)" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M288 68 L340 104 L458 311 L405 311Z" fill="url(#side)" stroke="url(#edge)" stroke-width="1.1"/>
+  <path d="M133 301 L176 351 L458 311 L405 311Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.1"/>
+  <path d="M288 68 L246 262 L133 301 M288 68 L313 233 L405 311 M246 262 L313 233 L340 104" fill="none" stroke="url(#edge)" opacity=".61"/>
+  <path d="M288 68 L246 262 L313 233Z" fill="url(#glass)" opacity=".64"/>
+  <path d="M133 301 L246 262 L405 311Z" fill="#7894a1" opacity=".22"/>
+  <path d="M246 262 L313 233 L405 311Z" fill="url(#side)" opacity=".69"/>
+  <path d="M188 223 L310 110 L346 194 L204 253Z" fill="#b3d6e8" opacity=".12"/>
+  <path d="M313 233 L458 311 L405 311Z" fill="url(#spectrum)" opacity=".38"/>
+  <path d="M172 256 L288 68 L340 104 M176 351 L405 311 L458 311" fill="none" stroke="url(#edge)" stroke-width="1.55"/>
+  <path d="M194 371 L423 342" stroke="url(#spectrum)" stroke-width="1" opacity=".32"/>
+</g>
+</g>
+<g font-family="DejaVu Sans, sans-serif"><text x="68" y="112" font-size="19" fill="#a9b6bf" letter-spacing="3">MÉTODO DE RODRIGO MARANZANA</text><text x="61" y="224" font-size="87" fill="#f2eee7" font-weight="300" letter-spacing="-3">PRISMA Skills</text><text x="68" y="279" font-size="29" fill="#bac6cb" >Evaluación de IA en educación</text></g>
+</svg>

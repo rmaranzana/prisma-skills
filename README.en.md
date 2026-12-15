@@ -1,26 +1,26 @@
+![PRISMA Skills. Educational AI assessment. Method by Rodrigo Maranzana.](media/banner.svg)
+
 # PRISMA Skills
 
-[Español](README.md)
+[Español](README.md) · [Quick start](docs/quickstart.en.md) · [Downloads](https://github.com/rmaranzana/prisma-skills/releases) · [Official book](https://doi.org/10.5281/zenodo.24211785)
 
-Six Agent Skills for planning, evaluating, improving, auditing and comparing concrete AI uses in education. The Spanish rubric follows PRISMA 1.0, rubric 2026.11 and application rules 1.0-R3. All six packages run the same local Python 3.11+ engine. Human reviewers confirm evidence and determine the safety outcome. Institutional decision-makers authorize any activity.
+PRISMA helps teachers, education leaders and technical teams make decisions about a concrete AI use. These six Agent Skills guide evidence collection, assessment and safety review. A local engine applies the published scoring rules and distinguishes the PRISMA score from the PRISMAX protection and equity extension.
 
-| Skill | Outcome |
+| I want to… | Use |
 |---|---|
-| prisma-evaluate | Documented assessment, open questions and an issuable profile when conditions are met. |
-| prisma-design | Scope, controls, planned evidence and pilot review. |
-| prisma-improve | Evidence-based actions and verification steps. |
-| prisma-audit | Traceability findings and recalculation where allowed. |
-| prisma-compare | Compatible profile differences and a PRISMAX region map. |
-| prismax-evaluate | Protection and equity indicator, critical cap and Q score. |
+| Assess a practice or prepare a review panel | **prisma-evaluate** |
+| Define a pilot and plan evidence collection | **prisma-design** |
+| Turn gaps and safety conditions into actions | **prisma-improve** |
+| Audit a case, its evidence or its votes | **prisma-audit** |
+| Compare compatible cases or versions | **prisma-compare** |
+| Interpret protection, equity and critical caps | **prismax-evaluate** |
 
-Run the fictional case from the published manual:
+1. Download a Skill ZIP and follow [your client's installation steps](docs/platforms.md). The bundle contains all six standalone folders.
+2. Ask “Use prisma-evaluate. Our team is considering AI to draft science activities. Help me identify the evidence we should collect.”
+3. Have the responsible people confirm the judgments and review safety. The output can be an issuable profile, a list of open questions or a restriction, depending on the evidence and review.
 
-```sh
-python prisma.py report --input tests/fixtures/ciencias-c01.json
-```
+The [fictional Ciencias C01 report](docs/demo/ciencias-c01.md) shows Q0 = 6.84, Q = 6.00 and the human safety outcome «Continuar con condiciones». The institution retains authority over its decisions.
 
-Ciencias C01 has Q0 = 6.84 and Q = 6.00, with the category Producto viable. Its documented human safety outcome is Continuar con condiciones. Reports use the original Spanish terms.
+The local engine supports Python 3.11–3.14. Scoring requires no account, connection or external dependencies. See the [compatibility matrix](docs/platforms.md) for the evidence supporting each platform and for manual alternatives.
 
-Run `python tools/build.py`, then unpack the selected ZIP from `dist/` and follow the [platform installation guide](docs/platforms.md). In an instructions-only client, ask the assistant to help prepare a structured case file and run the CLI locally. Try “Use PRISMA to help me assess how our teaching team drafts activities with AI.”
-
-See the [source and conformance record](docs/methodology-conformance.md), [privacy guide](docs/privacy.md), and [attribution notice](NOTICE.md). The original code is MIT-licensed. Methodological material adapted from the manual remains under CC BY 4.0. [Published manual](https://doi.org/10.5281/zenodo.24211785)
+Original code is MIT-licensed. Methodological content adapted from the book remains under CC BY 4.0. [Attribution](NOTICE.md) · [Methodology](docs/methodology-conformance.md) · [Privacy](docs/privacy.md)

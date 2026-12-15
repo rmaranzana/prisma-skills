@@ -1,44 +1,26 @@
+![PRISMA Skills. Evaluación de IA en educación. Método de Rodrigo Maranzana.](media/banner.svg)
+
 # PRISMA Skills
 
-[English](README.en.md)
+[English](README.en.md) · [Inicio rápido](docs/quickstart.md) · [Descargas](https://github.com/rmaranzana/prisma-skills/releases) · [Libro oficial](https://doi.org/10.5281/zenodo.24211785)
 
-Agent Skills para diseñar, evaluar, mejorar, auditar y comparar usos de IA en educación con PRISMA y PRISMAx. Incluye un motor local en Python para cálculos reproducibles y revisión humana de Seguridad. El motor requiere Python 3.11 o posterior. Las personas evaluadoras confirman la evidencia, revisan Seguridad y registran la decisión institucional.
+PRISMA ayuda a docentes, autoridades y equipos técnicos a decidir cómo usar IA en una actividad educativa concreta. Las Skills guían la documentación de evidencias, la evaluación y la revisión de controles. Un motor local aplica la rúbrica publicada y distingue el puntaje PRISMA de la ampliación PRISMAX de Protección y equidad.
 
-## Elegí una Skill
-
-| Skill | Cuándo usarla |
+| Si querés… | Elegí |
 |---|---|
-| prisma-evaluate | Evaluar un uso concreto, reanudar un expediente o preparar una evaluación acompañada o un panel. |
-| prisma-design | Delimitar una propuesta y planificar controles, evidencia y piloto. |
-| prisma-improve | Convertir brechas y condiciones en acciones verificables. |
-| prisma-audit | Comprobar trazabilidad, juicios, votos, cálculo y reglas de cierre. |
-| prisma-compare | Comparar casos documentados o versiones metodológicamente compatibles. |
-| prismax-evaluate | Interpretar Protección y equidad, el indicador X y el límite del puntaje. |
+| Evaluar una práctica o preparar un panel | **prisma-evaluate** |
+| Diseñar un piloto y decidir qué evidencia reunir | **prisma-design** |
+| Convertir brechas y condiciones de Seguridad en acciones | **prisma-improve** |
+| Revisar un expediente, sus fuentes o sus votos | **prisma-audit** |
+| Comparar dos casos o dos versiones compatibles | **prisma-compare** |
+| Interpretar Protección y equidad y el efecto del máximo crítico | **prismax-evaluate** |
 
-## Probá el ejemplo
+1. Descargá el ZIP individual de la publicación y seguí la [instalación según tu cliente](docs/platforms.md). También podés extraer las seis carpetas desde el bundle.
+2. Pedile al agente «Usá prisma-evaluate. Mi equipo quiere usar IA para preparar consignas de Ciencias. Ayudame a determinar qué evidencia necesitamos».
+3. Revisá los juicios y la Seguridad con las personas responsables. El resultado puede ser un perfil, un conjunto de preguntas pendientes o una indicación de detener el uso, según la evidencia y el cierre.
 
-Desde este repositorio, ejecutá el caso ficticio del manual:
+El [informe ficticio de Ciencias C01](docs/demo/ciencias-c01.md) muestra Q0 = 6,84, Q = 6,00 y la salida humana «Continuar con condiciones». Una categoría ofrece orientación para la revisión. Las decisiones y autorizaciones siguen a cargo de la institución.
 
-```sh
-python prisma.py report --input tests/fixtures/ciencias-c01.json
-```
+El motor requiere Python 3.11–3.14. El cálculo funciona sin cuenta, red ni dependencias externas. Consultá la [matriz de compatibilidad](docs/platforms.md) para conocer qué se probó en cada cliente y usar el modo manual cuando sea necesario.
 
-Ciencias C01 obtiene **Q0 = 6,84**, **Q = 6,00** y **Producto viable**. La revisión humana consignada en el ejemplo es **Continuar con condiciones**. La autorización del piloto corresponde a la dirección.
-
-## Instalación
-
-Ejecutá `python tools/build.py` para generar seis ZIPs individuales, las seis carpetas instalables, un ZIP con todas las Skills y un archivo SHA256SUMS en `dist/`. Elegí un paquete de esa carpeta y seguí la [guía por cliente](docs/platforms.md). Si tu cliente no tiene Skills nativas, podés abrir el archivo SKILL.md como guía y usar la CLI en tu equipo.
-
-Una vez instalada, podés pedirle al agente «Aplicá PRISMA al uso de IA de mi equipo para preparar material de clase. Guiame para reunir la evidencia». El agente debería preguntar por el alcance, las personas afectadas y el propósito del informe. Describí el caso con datos anonimizados y conservá el expediente para reanudarlo.
-
-## Verificación y disponibilidad
-
-```sh
-python -m unittest discover -s tests -v
-python tools/build.py
-python tools/check_dist.py
-```
-
-[Ejemplos](docs/examples.md) · [Arquitectura](docs/architecture.md) · [Trazabilidad](docs/methodology-conformance.md) · [Privacidad](docs/privacy.md) · [Atribución](NOTICE.md)
-
-La rúbrica se basa en la versión publicada del manual de Rodrigo Maranzana. El código original se distribuye bajo MIT. El contenido adaptado del manual conserva CC BY 4.0. [Manual](https://doi.org/10.5281/zenodo.24211785)
+Código original bajo MIT. Rúbrica, reglas y ejemplos adaptados del libro bajo CC BY 4.0. [Atribución y alcance](NOTICE.md) · [Trazabilidad metodológica](docs/methodology-conformance.md) · [Privacidad](docs/privacy.md) · [Desarrollo y verificación](docs/architecture.md)

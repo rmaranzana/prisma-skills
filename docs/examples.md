@@ -19,3 +19,9 @@ Para comparar dos versiones, usá compare --input anterior.json --other nueva.js
 ## Preparación de la publicación
 
 Para preparar un release, ejecutar CI en GitHub y generar los seis ZIPs individuales, el bundle de Skills y SHA256SUMS. Adjuntar los archivos a la versión correspondiente cuando se autorice su publicación. El bundle de Git permite recuperar el repositorio local con su historial mediante git clone -b main RUTA_DEL_BUNDLE.
+
+## Demostración reproducible
+
+El [informe de Ciencias C01](demo/ciencias-c01.md) se generó con el expediente ficticio del manual. Para repetir los pasos y verificar los resultados de la demostración, ejecutá `python tools/demo.py`. El resumen incluye la salida de Seguridad humana, las cifras completas antes de redondear, el cambio de C.2 y los extremos de C.3. El cálculo de C.2 es una reproducción matemática del ejemplo publicado.
+
+La suite de [evaluación de agentes](../benchmark/README.md) permite ensayar la entrevista, la lectura de evidencia y las compuertas en sesiones nuevas. El caso ficticio también está en cada carpeta instalable.
