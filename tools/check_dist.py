@@ -1,14 +1,16 @@
-"""Comprueba la identidad y la ejecución aislada de los paquetes."""
-from hashlib import sha256
+"""Comprueba el instalador, los artefactos y la ejecución aislada."""
+from argparse import ArgumentParser
+from decimal import Decimal
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
+from build import BUNDLE, ROOT
+from install import SKILLS, verify_digest
+
 OFFLINE = """
 import pathlib, runpy, sys
 
@@ -24,43 +26,69 @@ runpy.run_path(str(script), run_name="__main__")
 """
 
 
-def check():
-    entries = dict(line.split("  ", 1)[::-1] for line in
-                   (DIST / "SHA256SUMS").read_text(encoding="ascii").splitlines())
-    if len(entries) != 7:
-        raise ValueError("Se esperaban siete ZIPs en el manifiesto.")
-    bundle_name = "prisma-skills-0.1.0.zip"
-    for name, digest in entries.items():
-        if sha256((DIST / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Hash incorrecto: {name}")
-    with ZipFile(DIST / bundle_name) as bundle:
-        for name in sorted(entries.keys() - {bundle_name}):
-            skill = Path(name).stem
-            with TemporaryDirectory(prefix="prisma-skill-") as tmp, ZipFile(DIST / name) as archive:
+def run(script, *args, cwd, code=0):
+    process = subprocess.run([sys.executable, "-I", "-c", OFFLINE, str(script), *map(str, args)],
+                             cwd=cwd, capture_output=True, encoding="utf-8", timeout=25)
+    if process.returncode != code:
+        raise ValueError(f"{script.name} {args[0]}: {process.stderr}")
+    return process.stdout + process.stderr
+
+
+def check(dist):
+    dist = dist.resolve()
+    manifest = dist / "SHA256SUMS"
+    installer = dist / "install-prisma.py"
+    zips = {f"{name}.zip" for name in SKILLS} | {BUNDLE}
+    names = zips | {installer.name}
+    lines = manifest.read_text(encoding="ascii").splitlines()
+    if len(lines) != len(names) or {line.split("  ", 1)[-1] for line in lines} != names:
+        raise ValueError("El manifiesto no corresponde a esta distribución.")
+    for name in sorted(names):
+        verify_digest(dist / name, manifest)
+
+    with ZipFile(dist / BUNDLE) as bundle:
+        combined = set()
+        for skill in sorted(SKILLS):
+            package = dist / f"{skill}.zip"
+            with ZipFile(package) as individual, TemporaryDirectory(prefix="prisma-skill-") as tmp:
                 sandbox = Path(tmp)
-                for entry in archive.namelist():
-                    relative = PurePosixPath(entry)
-                    if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != skill:
-                        raise ValueError(f"Ruta inválida en {name}")
-                    if archive.read(entry) != bundle.read(entry):
-                        raise ValueError(f"El bundle difiere en {entry}")
-                archive.extractall(sandbox)
-                case = sandbox / "ciencias.json"
-                case.write_bytes((ROOT / "tests/fixtures/ciencias-c01.json").read_bytes())
-                script = sandbox / skill / "scripts/prisma.py"
-                payload = json.loads(subprocess.check_output(
-                    [sys.executable, "-I", "-c", OFFLINE, str(script), "calculate", "--input", str(case)],
-                    cwd=sandbox, text=True,
-                ))
-                if payload["state"] != "emittable" or payload["profile"]["Q"] != "6":
-                    raise ValueError(f"Resultado incorrecto en {name}")
-                print(f"{name}: C01 reproducido sin red")
+                for entry in individual.namelist():
+                    if not entry.startswith(f"{skill}/") or individual.read(entry) != bundle.read(entry):
+                        raise ValueError(f"Entrada incorrecta en {package.name}")
+                    combined.add(entry)
+                options = ("--client", "codex", "--project", sandbox)
+                run(installer, *options, "install", package, cwd=sandbox)
+                install_path = sandbox / ".agents/skills" / skill
+                case = install_path / "assets/ciencias-c01.json"
+                script = install_path / "scripts/prisma.py"
+                payload = json.loads(run(script, "calculate", "--input", case, cwd=sandbox))
+                profile = payload["profile"]
+                if (payload["state"], Decimal(profile["Q0"]).quantize(Decimal("0.01")),
+                    Decimal(profile["Q"]), profile["category"]) != (
+                    "emittable", Decimal("6.84"), Decimal(6), "Producto viable"
+                ):
+                    raise ValueError(f"Resultado incorrecto en {package.name}")
+                report = run(script, "report", "--input", case, cwd=sandbox)
+                if "Continuar con condiciones" not in report or "Q0 = 6.84" not in report:
+                    raise ValueError(f"Informe incorrecto en {package.name}")
+                missing = run(script, "validate", "--input", sandbox / "missing.json", cwd=sandbox, code=2)
+                if "PRISMA:" not in missing:
+                    raise ValueError(f"Diagnóstico ausente en {package.name}")
+                run(installer, *options, "install", package, cwd=sandbox, code=2)
+                run(installer, *options, "install", package, "--replace", cwd=sandbox)
+                run(installer, *options, "uninstall", skill, cwd=sandbox)
+                if install_path.exists():
+                    raise ValueError(f"No se desinstaló {skill}")
+                print(f"{package.name}: instalación, cálculo, informe, errores y desinstalación sin red")
+        if combined != set(bundle.namelist()) or len(combined) != len(bundle.namelist()):
+            raise ValueError("El bundle difiere de la unión de los ZIPs individuales.")
     with TemporaryDirectory(prefix="prisma-repro-") as tmp:
         subprocess.run([sys.executable, str(ROOT / "tools/build.py"), "--output", tmp], check=True)
-        for name, digest in entries.items():
-            if sha256((Path(tmp) / name).read_bytes()).hexdigest() != digest:
-                raise ValueError(f"El ZIP no se reprodujo: {name}")
+        for name in names:
+            verify_digest(Path(tmp) / name, manifest)
 
 
 if __name__ == "__main__":
-    check()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--dist", type=Path, default=ROOT / "dist")
+    check(parser.parse_args().dist)
