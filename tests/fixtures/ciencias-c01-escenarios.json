@@ -1,0 +1,20 @@
+{
+  "hypothesis": "C.3 · variar los tres juicios manteniendo los otros 32.",
+  "options": {
+    "P.2": [
+      "no",
+      "partial",
+      "yes"
+    ],
+    "S.G.1": [
+      "no",
+      "partial",
+      "yes"
+    ],
+    "X.1": [
+      "no",
+      "partial",
+      "yes"
+    ]
+  }
+}
