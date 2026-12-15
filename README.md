@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-Seis Agent Skills para diseñar, evaluar y mejorar usos concretos de inteligencia artificial en educación con PRISMA 1.0. El mismo motor local calcula todos los perfiles con Python 3.11 o posterior. Las personas evaluadoras confirman la evidencia, revisan Seguridad y registran la decisión institucional.
+Agent Skills para diseñar, evaluar, mejorar, auditar y comparar usos de IA en educación con PRISMA y PRISMAx. Incluye un motor local en Python para cálculos reproducibles y revisión humana de Seguridad. El motor requiere Python 3.11 o posterior. Las personas evaluadoras confirman la evidencia, revisan Seguridad y registran la decisión institucional.
 
 ## Elegí una Skill
 
