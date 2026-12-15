@@ -1,7 +1,7 @@
 ---
 name: prisma-compare
 description: "Compara casos o versiones PRISMA compatibles. Activate to compare documented PRISMA profiles and changes in scope, evidence or methods."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana

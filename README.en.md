@@ -23,4 +23,4 @@ Ciencias C01 has Q0 = 6.84 and Q = 6.00, with the category Producto viable. Its 
 
 Run `python tools/build.py`, then unpack the selected ZIP from `dist/` and follow the [platform installation guide](docs/platforms.md). In an instructions-only client, ask the assistant to help prepare a structured case file and run the CLI locally. Try “Use PRISMA to help me assess how our teaching team drafts activities with AI.”
 
-See the [source and conformance record](docs/methodology-conformance.md), [privacy guide](docs/privacy.md), and [attribution notice](NOTICE.md). Code licensing is pending approval. [Published manual](https://doi.org/10.5281/zenodo.24211785)
+See the [source and conformance record](docs/methodology-conformance.md), [privacy guide](docs/privacy.md), and [attribution notice](NOTICE.md). The original code is MIT-licensed. Methodological material adapted from the manual remains under CC BY 4.0. [Published manual](https://doi.org/10.5281/zenodo.24211785)

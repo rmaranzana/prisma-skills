@@ -1,7 +1,7 @@
 ---
 name: prisma-improve
 description: "Mejora un caso PRISMA a partir de brechas, incertidumbre o condiciones de Seguridad. Activate to turn a PRISMA assessment into a verifiable action plan."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana

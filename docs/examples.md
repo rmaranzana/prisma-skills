@@ -18,4 +18,4 @@ Para comparar dos versiones, usá compare --input anterior.json --other nueva.js
 
 ## Preparación de la publicación
 
-Una vez aprobada la licencia de código y autorizada la publicación, crear un repositorio vacío en la cuenta de GitHub elegida, fijar su visibilidad, configurar origin y subir main. Ejecutar CI en GitHub y adjuntar los seis ZIPs individuales, el bundle de Skills y SHA256SUMS a la versión 0.1.0 cuando se autorice el release. El bundle de Git permite recuperar el repositorio local con su historial mediante git clone -b main RUTA_DEL_BUNDLE.
+Para preparar un release, ejecutar CI en GitHub y generar los seis ZIPs individuales, el bundle de Skills y SHA256SUMS. Adjuntar los archivos a la versión correspondiente cuando se autorice su publicación. El bundle de Git permite recuperar el repositorio local con su historial mediante git clone -b main RUTA_DEL_BUNDLE.

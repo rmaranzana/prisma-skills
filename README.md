@@ -41,4 +41,4 @@ python tools/check_dist.py
 
 [Ejemplos](docs/examples.md) · [Arquitectura](docs/architecture.md) · [Trazabilidad](docs/methodology-conformance.md) · [Privacidad](docs/privacy.md) · [Atribución](NOTICE.md)
 
-La rúbrica se basa en la versión publicada del manual de Rodrigo Maranzana. El contenido metodológico se atribuye bajo CC BY 4.0 y la licencia del código está pendiente de decisión. [Manual](https://doi.org/10.5281/zenodo.24211785)
+La rúbrica se basa en la versión publicada del manual de Rodrigo Maranzana. El código original se distribuye bajo MIT. El contenido adaptado del manual conserva CC BY 4.0. [Manual](https://doi.org/10.5281/zenodo.24211785)

@@ -1,7 +1,7 @@
 ---
 name: prisma-design
 description: "Diseña una propuesta educativa con IA usando los criterios de PRISMA. Activate to plan a prospective AI use, pilot, controls and evidence for evaluation."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana

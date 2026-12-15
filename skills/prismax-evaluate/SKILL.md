@@ -1,7 +1,7 @@
 ---
 name: prismax-evaluate
 description: "Interpreta la ampliación PRISMAX de Protección y equidad, los límites críticos y el efecto de X. Activate when applying the PRISMAX extension to a concrete educational AI use."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana

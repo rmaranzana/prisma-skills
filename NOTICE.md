@@ -4,4 +4,4 @@ La rúbrica, las reglas de aplicación y el ejemplo Ciencias C01 derivan de Rodr
 
 PRISMA es el protocolo académico. PRISMAX identifica la ampliación de Protección y equidad y es una denominación comercial del autor. La adaptación se desarrolla de manera independiente. Los derechos de terceros se conservan.
 
-La licencia del código original queda pendiente de aprobación. El DOI cita la obra metodológica.
+El código original se distribuye según la licencia MIT (SPDX: MIT). Ver LICENSE. Los fragmentos, preguntas, anclas, reglas y ejemplos derivados del manual conservan CC BY 4.0 (SPDX: CC-BY-4.0), incluso cuando están incorporados en datos, pruebas o instrucciones de una Skill. El DOI cita la obra metodológica. [Texto legal de CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.es)

@@ -1,7 +1,7 @@
 ---
 name: prisma-audit
 description: "Audita un expediente o panel PRISMA y su trazabilidad. Activate to check sources, scoring, versions, votes and closure without changing the original case."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana

@@ -1,7 +1,7 @@
 ---
 name: prisma-evaluate
 description: "Evalúa un uso concreto de IA en educación con PRISMA. Activate for PRISMA guided assessments, documented self-assessments, accompanied reviews or human panels."
-license: LICENSE
+license: NOTICE.md
 compatibility: Python 3.11+ para cálculo local. La entrevista y preparación de evidencia pueden hacerse sin scripts.
 metadata:
   author: Rodrigo Maranzana
