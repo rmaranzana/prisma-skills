@@ -111,8 +111,9 @@ def main(argv=None):
             sub.add_argument("--note", required=True)
             sub.add_argument("--public", action="store_true")
     args = parser.parse_args(argv)
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     try:
         result = execute(args)
         output = result if isinstance(result, str) else json.dumps(

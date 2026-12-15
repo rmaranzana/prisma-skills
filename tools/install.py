@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import json
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
@@ -108,6 +109,9 @@ def install(package, checksum, target, replace=False):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--client", choices=CLIENTS, required=True)
     parser.add_argument("--project", type=Path, default=Path.cwd())

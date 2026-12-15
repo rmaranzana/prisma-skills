@@ -27,7 +27,7 @@ runpy.run_path(str(script), run_name="__main__")
 
 
 def run(script, *args, cwd, code=0):
-    process = subprocess.run([sys.executable, "-I", "-c", OFFLINE, str(script), *map(str, args)],
+    process = subprocess.run([sys.executable, "-X", "utf8", "-I", "-c", OFFLINE, str(script), *map(str, args)],
                              cwd=cwd, capture_output=True, encoding="utf-8", timeout=25)
     if process.returncode != code:
         raise ValueError(f"{script.name} {args[0]}: {process.stderr}")
@@ -74,7 +74,9 @@ def check(dist):
                 missing = run(script, "validate", "--input", sandbox / "missing.json", cwd=sandbox, code=2)
                 if "PRISMA:" not in missing:
                     raise ValueError(f"Diagnóstico ausente en {package.name}")
-                run(installer, *options, "install", package, cwd=sandbox, code=2)
+                exists = run(installer, *options, "install", package, cwd=sandbox, code=2)
+                if "Usá --replace" not in exists:
+                    raise ValueError(f"Error ilegible al reinstalar {skill}")
                 run(installer, *options, "install", package, "--replace", cwd=sandbox)
                 run(installer, *options, "uninstall", skill, cwd=sandbox)
                 if install_path.exists():
