@@ -1,5 +1,5 @@
 """Cálculo del perfil de referencia a partir de respuestas cerradas."""
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal, localcontext
 import json
 from pathlib import Path
 
@@ -36,10 +36,9 @@ def category(q, maturity):
 
 
 def calculate(answers):
-    if set(answers) != set(CRITERIA) or any(answer not in FACTORS for answer in answers.values()):
+    if set(answers) != set(CRITERIA) or any(not isinstance(answer, str) or answer not in FACTORS for answer in answers.values()):
         raise ValueError("El cálculo requiere las 35 respuestas ordinales.")
-    with localcontext() as context:
-        context.prec = 80
+    with localcontext(Context(prec=80)):
         sums = dict.fromkeys(GROUPS, Decimal(0))
         critical = {}
         for key, row in CRITERIA.items():

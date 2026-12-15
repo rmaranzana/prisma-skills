@@ -1,6 +1,7 @@
 """Informes y comparación con compuerta de emisión compartida."""
 import csv
 import html
+import re
 from io import StringIO
 
 from .cases import assessment, SCOPE_FIELDS
@@ -14,7 +15,9 @@ SAFETY_LABELS = {
 
 
 def safe(value):
-    return html.escape(" ".join(str(value).split())).replace("|", "&#124;")
+    # Los datos de un expediente son texto, incluso si contienen enlaces o Markdown.
+    text = html.escape(" ".join(str(value).split()))
+    return re.sub(r"[\\`*_~!\[\]()|:@]", lambda match: f"&#{ord(match[0])};", text)
 
 
 def report(case, include_internal=False):
@@ -27,6 +30,8 @@ def report(case, include_internal=False):
         f"## Seguridad humana · {SAFETY_LABELS[result['safety']]}", "",
     ]
     review = result["safety_review"]
+    if result["primary_relationship"]:
+        lines[4:4] = [f"Vínculo de la persona evaluadora · {safe(result['primary_relationship'])}"]
     if review:
         lines.extend(safe(review[field]) for field in ("scope", "reason", "reviewer") if review.get(field))
         for item in review.get("conditions", []):
@@ -59,7 +64,8 @@ def report(case, include_internal=False):
     lines.extend(["", "## Decisión institucional", ""])
     decision = result["institutional_decision"]
     if decision:
-        lines.extend(f"- {key} · {safe(value)}" for key, value in decision.items())
+        lines.extend(f"- {key} · {safe(decision[key])}" for key in ("authority", "decision", "next_steps",
+                                                             "responsible", "deadline", "proof"))
     else:
         lines.append("Pendiente de registro.")
     lines.extend(["", "## Referencia", "",

@@ -173,7 +173,7 @@ def panel_votes(answers):
         case["participants"][person] = {"kind": "human", "relationship": "Revisión externa",
                                         "conflicts": "Sin conflictos declarados", "independent": True}
     record = {"round_id": "r1", "votes": [
-        {"voter": person, "answer": answer, "rationale": "Fundamento registrado",
+        {"voter": person, "answer": answer, "rationale": "Fundamento registrado", "blind": True,
          "source_ids": ["P.1"], "case_version": "1", "round_id": "r1"}
         for person, answer in zip(people, answers)
     ], "closure": {"case_version": "1", "round_id": "r1",
@@ -222,3 +222,91 @@ class PanelTests(unittest.TestCase):
             case["participants"][person].update(kind="model", provider="Ejemplo", model="M", session_id=person)
         self.assertEqual(aggregate("P.1", record, case, {"P.1"}, humans=False)["status"], "pending")
         self.assertEqual(assessment(case)["state"], "requires_panel")
+
+
+class ReleaseRegressionTests(unittest.TestCase):
+    def test_annex_c_unrounded_against_independent_decimal_formula(self):
+        from decimal import localcontext
+        answers = base_answers()
+        with localcontext() as ctx:
+            ctx.prec = 110
+            d = Decimal
+            base = (d(900).ln() / 3).exp()
+            expected_q0 = base * (1 - (d("5.5") / 10) ** 2) * d("1.015")
+            result = calculate(answers)
+            self.assertLess(abs(result["Q0"] - expected_q0), d("1e-76"))
+            self.assertEqual(result["Q"], d("6"))
+            improvement = calculate(answers | {"X.1": "yes", "M.1": "yes", "A.PESO.3": "yes"})
+            support = (d("5.5") * d("6.85")).sqrt()
+            expected_improvement = base * d("0.6975") * d("1.07") * (1 + d("0.03") * (support - 5))
+            self.assertLess(abs(improvement["Q"] - expected_improvement), d("1e-76"))
+            scope = fixture("ciencias-c01-pendiente")
+            plan = fixture("ciencias-c01-escenarios")
+            results = explore(scope, plan)
+            g = d("3.7")
+            risk = 1 - (g * g * d("5.5") ** 2).sqrt() / 100
+            self.assertEqual(results["minimum"]["Q"], d("3"))
+            self.assertLess(abs(results["maximum"]["Q"] - 10 * risk * d("1.015")), d("1e-76"))
+
+    def test_every_criterion_affects_its_documented_group(self):
+        for key, criterion in CRITERIA.items():
+            with self.subTest(key=key):
+                base = dict.fromkeys(CRITERIA, "partial")
+                for answer, factor in (("no", 0), ("partial", Decimal("0.5")), ("yes", 1)):
+                    profile = calculate(base | {key: answer})
+                    group = criterion["group"]
+                    self.assertEqual(profile["subtotals"][group],
+                                     5 + (factor - Decimal("0.5")) * Decimal(criterion["weight"]))
+                    if criterion["critical"]:
+                        self.assertEqual(profile["critical_caps"][key], {"no": 3, "partial": 6, "yes": 10}[answer])
+
+    def test_legacy_case_and_bad_nested_inputs(self):
+        case = c01()
+        case["versions"]["software"] = "0.1.0"
+        self.assertEqual(assessment(case)["state"], "emittable")
+        for value in ("20260612", "2026-W24-1", "2026-02-31"):
+            with self.assertRaises(ValueError):
+                assessment(case | {"date": value})
+        case = c01()
+        case["evaluation"]["accompanied_review"] = []
+        with self.assertRaises(ValueError):
+            assessment(case)
+        case = c01()
+        case["safety_review"]["scenarios"][0]["source_ids"] = [{}]
+        with self.assertRaises(ValueError):
+            assessment(case)
+
+    def test_panel_human_blindness_material_evidence_and_recusal(self):
+        case, record = panel_votes(["no", "partial", "yes", "no"])
+        record["votes"][3]["blind"] = False
+        self.assertIsNone(aggregate("P.1", record, case, {"P.1"})["answer"])
+        record["votes"][3]["blind"] = True
+        record["closure"]["material_evidence_pending"] = True
+        self.assertIsNone(aggregate("P.1", record, case, {"P.1"})["answer"])
+        record["closure"]["material_evidence_pending"] = False
+        record["closure"]["dispositions"]["a"] = {"objection": "Revisión pendiente"}
+        record["closure"]["adjudication"] = {"reviewer": "judge", "competence": "Revisión pedagógica",
+                                              "rationale": "Según las pruebas", "answer": "yes",
+                                              "source_ids": ["P.1"]}
+        case["criteria"]["P.2"]["panel"] = {"votes": [{"voter": "judge"}]}
+        self.assertIsNone(aggregate("P.1", record, case, {"P.1"})["answer"])
+
+    def test_report_preserves_inert_evidence(self):
+        case = c01()
+        case["scope"]["task"] = "![privado](https://example.invalid/tracker) <b>_texto_</b>"
+        result = report(case)
+        self.assertNotIn("![privado]", result)
+        self.assertNotIn("https://example.invalid", result)
+        self.assertNotIn("<b>", result)
+        self.assertIn("&lt;b&gt;", result)
+
+    def test_safety_priority_and_accompanied_escalation(self):
+        case = c01()
+        case["safety_review"]["scenarios"][0]["objection_open"] = True
+        result = assessment(case)
+        self.assertEqual((result["safety"], result["state"]), ("disagreement", "requires_panel"))
+        case["safety_review"]["scenarios"].append({"conclusion": "stop", "reason": "Riesgo comprobado"})
+        result = assessment(case)
+        self.assertEqual(result["safety"], "stop")
+        self.assertNotIn("profile", result)
+        self.assertIn("Riesgo comprobado", report(case))
