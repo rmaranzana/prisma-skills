@@ -2,6 +2,10 @@
 
 # PRISMA Skills
 
+[![Release de GitHub](https://img.shields.io/github/v/release/rmaranzana/prisma-skills)](https://github.com/rmaranzana/prisma-skills/releases/latest)
+[![CI de GitHub](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml)
+[![Skills.sh · seis fichas](https://img.shields.io/badge/Skills.sh-6%20skills-24292f)](docs/distribution.md#skillssh)
+
 [Español](README.md) · [Quick start](docs/quickstart.en.md) · [Downloads](https://github.com/rmaranzana/prisma-skills/releases) · [Official book](https://doi.org/10.5281/zenodo.24211785)
 
 PRISMA helps teachers, education leaders and technical teams make decisions about a concrete AI use. These six Agent Skills guide evidence collection, assessment and safety review. A local engine applies the published scoring rules and distinguishes the PRISMA score from the PRISMAX protection and equity extension.
@@ -22,5 +26,21 @@ PRISMA helps teachers, education leaders and technical teams make decisions abou
 The [fictional Ciencias C01 report](docs/demo/ciencias-c01.md) shows Q0 = 6.84, Q = 6.00 and the human safety outcome «Continuar con condiciones». The institution retains authority over its decisions.
 
 The local engine supports Python 3.11–3.14. Scoring requires no account, connection or external dependencies. See the [compatibility matrix](docs/platforms.md) for the evidence supporting each platform and for manual alternatives.
+
+## Install from the repository
+
+With Node.js and npm, run the command from your project and choose your agent. This uses GitHub’s default branch and requires its generated resources. The published v1.0.0 release provides standalone ZIPs.
+
+```sh
+npx skills add rmaranzana/prisma-skills
+```
+
+With Claude Code 2.1.275 or later, the repository can act as a marketplace once its distribution manifests are available. In Claude Code:
+
+```text
+/plugin install prisma-skills --marketplace rmaranzana/prisma-skills
+```
+
+See the Skills.sh listings, OpenAI, Anthropic and Cursor packages, and client validation results. [Distribution guide](docs/distribution.md)
 
 Original code is MIT-licensed. Methodological content adapted from the book remains under CC BY 4.0. [Attribution](NOTICE.md) · [Methodology](docs/methodology-conformance.md) · [Privacy](docs/privacy.md)

@@ -46,13 +46,10 @@ def write_zip(path, files):
             archive.writestr(entry, content)
 
 
-def build(output, require_validator=False):
+def skill_packages():
     manifest = (ROOT / "sources/manifest.json").read_bytes()
     if json.loads(manifest)["software"] != VERSION:
         raise ValueError("El manifiesto y el software deben indicar la misma versión.")
-    validator = shutil.which("skills-ref")
-    if require_validator and not validator:
-        raise ValueError("Instalá skills-ref antes de validar paquetes para release.")
     common = {"scripts/prisma.py": LAUNCHER, "assets/manifest.json": manifest,
               "assets/ciencias-c01.json": (ROOT / "tests/fixtures/ciencias-c01.json").read_bytes()}
     for src, dest, pattern in (
@@ -68,13 +65,26 @@ def build(output, require_validator=False):
     paths = {path.parent.name: path for path in SOURCE.glob("*/SKILL.md")}
     if set(paths) != SKILLS:
         raise ValueError("La distribución requiere exactamente las seis Skills.")
-    output.mkdir(parents=True, exist_ok=True)
-    bundle, archives = {}, []
+    packages = {}
     for name, path in sorted(paths.items()):
         files = common | {"SKILL.md": path.read_bytes()}
         for reference in path.parent.glob("references/*.md"):
-            files[f"references/{reference.name}"] = reference.read_bytes()
+            relative = f"references/{reference.name}"
+            if relative not in common:
+                files[relative] = reference.read_bytes()
         check_skill(name, files)
+        packages[name] = files
+    return packages
+
+
+def build(output, require_validator=False):
+    validator = shutil.which("skills-ref")
+    if require_validator and not validator:
+        raise ValueError("Instalá skills-ref antes de validar paquetes para release.")
+    packages = skill_packages()
+    output.mkdir(parents=True, exist_ok=True)
+    bundle, archives = {}, []
+    for name, files in packages.items():
         installed = output / "instalables" / name
         for relative, content in files.items():
             destination = installed / relative
@@ -95,7 +105,7 @@ def build(output, require_validator=False):
     (output / "SHA256SUMS").write_text("".join(
         f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in sorted(files)
     ), encoding="ascii", newline="\n")
-    print(f"{len(paths)} Skills y {len(files) - 1} ZIPs en {output}")
+    print(f"{len(packages)} Skills y {len(files) - 1} ZIPs en {output}")
 
 
 if __name__ == "__main__":

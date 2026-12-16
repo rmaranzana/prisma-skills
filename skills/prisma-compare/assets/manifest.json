@@ -1,0 +1,23 @@
+{
+  "software": "1.0.0",
+  "protocol": "1.0",
+  "rubric": "2026.11",
+  "application_rules": "1.0-R3",
+  "author": "Rodrigo Maranzana",
+  "doi": "10.5281/zenodo.24211785",
+  "isbn": "978-631-03-0491-5",
+  "record": "https://zenodo.org/records/24211785",
+  "file": "PRISMA-libro-1.0-editorial.pdf",
+  "sha256": "1869f4a8a953394ce31c5115cc86e8407ec5076bdc9972ab0b5f8c075f2b0edc",
+  "zenodo_md5": "e53b67ad3a16c470ad67538a5e93b072",
+  "review_date": "2026-12-15",
+  "license": "CC-BY-4.0",
+  "sections": {
+    "chapters": "3–9",
+    "A": "Rúbrica 2026.11, pp. 63–77",
+    "B": "Hoja de registro, p. 79",
+    "C": "Ejemplo de cálculo, pp. 81–97",
+    "D": "Glosario y notación, pp. 98–100"
+  },
+  "additional_files_at_record": []
+}

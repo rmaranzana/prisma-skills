@@ -1,0 +1,60 @@
+{
+  "name": "prisma-skills",
+  "version": "1.0.0",
+  "author": {
+    "name": "Rodrigo Maranzana"
+  },
+  "description": "Six skills for teachers, school leaders, and technical teams to design, assess, improve, audit, and compare AI uses in education. Turn evidence into a traceable case file with the PRISMA rubric and examine protection and equity with PRISMAX. A local Python engine computes the published scores when script execution is available. When it is unavailable, the skills help prepare evidence for offline calculation. People confirm judgments, review safety, and retain authority over educational decisions.",
+  "homepage": "https://github.com/rmaranzana/prisma-skills",
+  "repository": "https://github.com/rmaranzana/prisma-skills",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "education",
+    "ai-assessment",
+    "evidence",
+    "safety",
+    "equity",
+    "prisma",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PRISMA Skills",
+    "shortDescription": "Assess AI use in education",
+    "longDescription": "Six skills for teachers, school leaders, and technical teams to design, assess, improve, audit, and compare AI uses in education. Turn evidence into a traceable case file with the PRISMA rubric and examine protection and equity with PRISMAX. A local Python engine computes the published scores when script execution is available. When it is unavailable, the skills help prepare evidence for offline calculation. People confirm judgments, review safety, and retain authority over educational decisions.",
+    "developerName": "Rodrigo Maranzana",
+    "category": "Productivity",
+    "capabilities": [
+      "Evidence review",
+      "Local scoring"
+    ],
+    "websiteURL": "https://github.com/rmaranzana/prisma-skills",
+    "supportURL": "https://github.com/rmaranzana/prisma-skills/issues",
+    "privacyPolicyURL": "https://github.com/rmaranzana/prisma-skills/blob/main/docs/privacy.md",
+    "defaultPrompt": [
+      "Help me assess using AI to draft classroom exercises that I review before distribution.",
+      "Design a limited AI feedback pilot and list the evidence we should collect.",
+      "Audit this anonymized PRISMA case for missing evidence and unresolved safety conditions."
+    ],
+    "composerIcon": "./media/plugin-icon.png",
+    "logo": "./media/plugin-icon.png",
+    "brandColor": "#355872",
+    "brandColorDark": "#a2c7e1"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "translations": {
+          "en-US": {
+            "subtitle": "Assess AI use in education",
+            "description": "Six skills for teachers, school leaders, and technical teams to design, assess, improve, audit, and compare AI uses in education. Turn evidence into a traceable case file with the PRISMA rubric and examine protection and equity with PRISMAX. A local Python engine computes the published scores when script execution is available. When it is unavailable, the skills help prepare evidence for offline calculation. People confirm judgments, review safety, and retain authority over educational decisions."
+          },
+          "es": {
+            "subtitle": "Evaluá el uso educativo de IA",
+            "description": "Seis Skills para que docentes, autoridades y equipos técnicos diseñen, evalúen, mejoren, auditen y comparen usos de IA en educación. Convertí evidencia en un expediente trazable con la rúbrica PRISMA y examiná Protección y equidad con PRISMAX. Un motor local en Python calcula los puntajes publicados cuando el cliente permite ejecutar scripts. Si la ejecución no está disponible, las Skills ayudan a preparar la evidencia para el cálculo local. Las personas confirman los juicios, revisan Seguridad y conservan la autoridad sobre las decisiones educativas."
+          }
+        }
+      }
+    }
+  }
+}

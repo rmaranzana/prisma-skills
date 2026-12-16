@@ -1,0 +1,33 @@
+{
+  "case_id": "Nuevo caso",
+  "case_version": "1",
+  "language": "es",
+  "date": "AAAA-MM-DD",
+  "versions": {
+    "schema": "1.0",
+    "protocol": "1.0",
+    "rubric": "2026.11",
+    "calibration": "1.0-R3",
+    "software": "1.0.0"
+  },
+  "purpose": "internal",
+  "scope": {
+    "task": null,
+    "audience": null,
+    "context": null,
+    "period": null,
+    "tools": null,
+    "processed_data": null,
+    "decisions": null,
+    "exclusions": null,
+    "student_effect": null,
+    "high_impact": null
+  },
+  "sources": {},
+  "criteria": {},
+  "participants": {},
+  "evaluation": {},
+  "safety_review": {
+    "outcome": "pending"
+  }
+}

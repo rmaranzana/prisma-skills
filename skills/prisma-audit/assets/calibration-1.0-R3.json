@@ -1,0 +1,10 @@
+{
+  "id": "1.0-R3",
+  "lambda": "0.90",
+  "k": 2,
+  "alpha": "0.20",
+  "beta": "0.15",
+  "factors": {"yes": "1", "partial": "0.5", "no": "0"},
+  "caps": {"yes": 10, "partial": 6, "no": 3},
+  "thresholds": {"concept": 4, "viable": 6, "maturity": 6}
+}
