@@ -1,5 +1,5 @@
 """Consolidación ordinal con cierre humano explícito."""
-from .maths import CRITERIA, FACTORS
+from .maths import CRITERIA
 
 ORDER = ("no", "partial", "yes")
 
@@ -8,6 +8,11 @@ def documented(item, fields):
     return isinstance(item, dict) and all(
         isinstance(item.get(field), str) and item[field].strip() for field in fields
     )
+
+
+def known_references(refs, sources):
+    return (isinstance(refs, list) and bool(refs)
+            and all(isinstance(ref, str) for ref in refs) and set(refs) <= sources)
 
 
 def independent(person):
@@ -29,13 +34,14 @@ def aggregate(key, record, case, sources, humans=True):
         person = people.get(vote["voter"], {})
         eligible = independent(person)
         return (
-            vote.get("answer") in FACTORS
-            and isinstance(refs, list) and bool(refs) and set(refs) <= sources
+            vote.get("answer") in ORDER
+            and known_references(refs, sources)
+            and vote.get("blind") is True
             and vote.get("case_version") == version and vote.get("round_id") == round_id
             and eligible and person.get("kind") == ("human" if humans else "model")
         )
 
-    if not round_id or not isinstance(votes, list) or len(votes) not in (3, 4):
+    if not documented(record, ("round_id",)) or not isinstance(votes, list) or len(votes) not in (3, 4):
         return result
     if not all(valid_vote(vote) for vote in votes):
         return result
@@ -68,7 +74,10 @@ def aggregate(key, record, case, sources, humans=True):
         return result
 
     closure = record.get("closure", {})
-    if closure.get("case_version") != version or closure.get("round_id") != round_id:
+    if (
+        not isinstance(closure, dict) or closure.get("case_version") != version
+        or closure.get("round_id") != round_id or closure.get("material_evidence_pending") is True
+    ):
         return result
     dispositions = closure.get("dispositions", {})
     if not isinstance(dispositions, dict) or set(dispositions) != voters:
@@ -86,11 +95,16 @@ def aggregate(key, record, case, sources, humans=True):
         return result
     reviewer = people.get(adjudication["reviewer"], {})
     refs = adjudication.get("source_ids")
+    roster = set(voters)
+    for row in case.get("criteria", {}).values():
+        other = row.get("panel", {}).get("votes", [])
+        if isinstance(other, list):
+            roster.update(vote["voter"] for vote in other if documented(vote, ("voter",)))
     if (
-        adjudication["reviewer"] not in voters
+        adjudication["reviewer"] not in roster
         and independent(reviewer) and reviewer.get("kind") == "human"
-        and adjudication.get("answer") in FACTORS
-        and isinstance(refs, list) and refs and set(refs) <= sources
+        and adjudication.get("answer") in ORDER
+        and known_references(refs, sources)
     ):
         result.update(answer=adjudication["answer"], status="adjudicated",
                       differs_from_median=adjudication["answer"] != ORDER[median])

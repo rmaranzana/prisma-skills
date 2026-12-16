@@ -8,7 +8,7 @@
     "protocol": "1.0",
     "rubric": "2026.11",
     "calibration": "1.0-R3",
-    "software": "0.1.0"
+    "software": "1.0.0"
   },
   "purpose": "internal",
   "sources": {

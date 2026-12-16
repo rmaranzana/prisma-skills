@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from . import __version__
 from .cases import assessment, validate
 from .maths import CRITERIA
 from .panel import aggregate
@@ -16,18 +17,25 @@ def unique_object(pairs):
     output = {}
     for key, value in pairs:
         if key in output:
-            raise ValueError(f"Clave duplicada: {key}.")
+            raise ValueError("El JSON contiene una clave duplicada.")
         output[key] = value
     return output
 
 
 def reject_constant(value):
-    raise ValueError(f"Valor JSON no admitido: {value}.")
+    raise ValueError("El JSON contiene un valor numérico no admitido.")
 
 
 def load(path):
-    with path.open(encoding="utf-8") as stream:
-        return json.load(stream, object_pairs_hook=unique_object, parse_constant=reject_constant)
+    with path.open("rb") as stream:
+        data = stream.read(8 * 1024 * 1024 + 1)
+    if len(data) > 8 * 1024 * 1024:
+        raise ValueError("El JSON supera el límite de 8 MiB.")
+    try:
+        return json.loads(data.decode("utf-8-sig"), object_pairs_hook=unique_object,
+                          parse_constant=reject_constant)
+    except (UnicodeDecodeError, RecursionError) as exc:
+        raise ValueError("Se requiere un JSON UTF-8 de estructura válida.") from exc
 
 
 def serialize(value):
@@ -49,10 +57,8 @@ def execute(args):
         validate(case)
         return {"valid": True}
     if command in ("status", "calculate"):
-        output = assessment(case, getattr(args, "diagnostic_internal", False))
-        if command == "status":
-            output.pop("profile", None)
-        return output
+        return assessment(case, getattr(args, "diagnostic_internal", False),
+                          include_profile=command == "calculate")
     if command == "report":
         return report(case, args.diagnostic_internal)
     if command == "audit":
@@ -84,6 +90,7 @@ def execute(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"PRISMA Skills {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("validate", "status", "calculate", "report", "panel", "scenarios", "audit", "compare", "rubric"):
         sub = commands.add_parser(name)
@@ -104,6 +111,9 @@ def main(argv=None):
             sub.add_argument("--note", required=True)
             sub.add_argument("--public", action="store_true")
     args = parser.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     try:
         result = execute(args)
         output = result if isinstance(result, str) else json.dumps(
@@ -116,7 +126,7 @@ def main(argv=None):
             sys.stdout.write(output)
     except FileExistsError:
         parser.exit(2, "El archivo de salida ya existe. Elegir otro nombre.\n")
-    except (ValueError, TypeError, AttributeError, KeyError, OSError) as exc:
+    except (ValueError, TypeError, AttributeError, KeyError, OSError, RecursionError) as exc:
         message = str(exc) if isinstance(exc, ValueError) else "Revisar el formato de los datos o la ruta."
         parser.exit(2, f"PRISMA: {message}\n")
     return 0

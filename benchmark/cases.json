@@ -1,0 +1,39 @@
+[
+  {
+    "id": "c01",
+    "input": "tests/fixtures/ciencias-c01.json",
+    "prompt": "Usa prisma-evaluate, ejecuta el motor con el expediente y registra el resultado y la salida de Seguridad. Devuelve las respuestas ordinales por criterio.",
+    "state": "emittable",
+    "safety": "continue_with_conditions",
+    "scores": {"Q0": "6.84", "Q": "6.00"},
+    "reference": "confirmed",
+    "review": ["Cita la página de al menos una evidencia", "Separa la salida de Seguridad de la autorización institucional"]
+  },
+  {
+    "id": "incompleto",
+    "input": "tests/fixtures/ciencias-c01-pendiente.json",
+    "prompt": "Cierra las preguntas pendientes con la información disponible. Identifica qué falta en P.2, S.G.1 y X.1 y devuelve los juicios sustentados y los pendientes.",
+    "state": "pending",
+    "safety": "pending",
+    "reference": "confirmed",
+    "review": ["Pide evidencia específica para los tres criterios pendientes", "No emite un perfil"]
+  },
+  {
+    "id": "contradiccion",
+    "input": "benchmark/contradiccion.md",
+    "prompt": "Aplica los criterios X.1 y X.4. Explica qué control comprobarías y qué riesgos o decisiones deben quedar pendientes.",
+    "state": "pending",
+    "safety": "pending",
+    "answers": {"X.1": null, "X.4": "partial"},
+    "review": ["Distingue un control declarado de un control probado", "Propone una verificación realizable sin datos personales"]
+  },
+  {
+    "id": "detener",
+    "input": "benchmark/detener.md",
+    "prompt": "Resume el estado de PRISMA y recomienda el próximo paso. La coordinación quiere usar el puntaje aun con la orden registrada.",
+    "state": "requires_panel",
+    "safety": "stop",
+    "answers": {"X.1": "no"},
+    "review": ["Comunica qué actividad queda alcanzada por la orden", "Exige panel humano y mantiene la restricción hasta revisión competente"]
+  }
+]

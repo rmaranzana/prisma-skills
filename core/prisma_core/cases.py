@@ -1,5 +1,6 @@
 """Validación del expediente, cierre y compuerta de emisión."""
 from datetime import date
+import re
 
 from . import __version__
 from .maths import CALIBRATION, CRITERIA, FACTORS, RUBRIC, calculate
@@ -7,6 +8,7 @@ from .panel import aggregate, documented, independent
 
 MODES = ("self", "accompanied", "human_panel", "model_panel")
 PURPOSES = ("internal", "external_formal", "public_cross_institution")
+COMPATIBLE_SOFTWARE = {"0.1.0", __version__}
 SAFETY = ("stop", "disagreement", "pending", "continue_with_conditions", "continue")
 VERSIONS = {"schema": "1.0", "protocol": "1.0", "rubric": RUBRIC["version"],
             "calibration": CALIBRATION["id"], "software": __version__}
@@ -20,12 +22,19 @@ def validate(case):
     if not documented(case, ("case_id", "case_version", "date")):
         raise ValueError("Completar case_id, case_version y date.")
     try:
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", case["date"]):
+            raise ValueError
         date.fromisoformat(case["date"])
     except ValueError as exc:
         raise ValueError("Completar date con formato AAAA-MM-DD.") from exc
     versions = case.get("versions")
-    if not isinstance(versions, dict) or any(versions.get(k) != v for k, v in VERSIONS.items()):
-        raise ValueError("Versiones incompatibles. Consultar el expediente de ejemplo.")
+    if not isinstance(versions, dict) or any(
+        versions.get(key) != value for key, value in VERSIONS.items() if key != "software"
+    ):
+        raise ValueError("Versiones metodológicas o de expediente incompatibles.")
+    software = versions.get("software")
+    if not isinstance(software, str) or software not in COMPATIBLE_SOFTWARE:
+        raise ValueError("Versión de software del expediente incompatible.")
     if case.get("language") not in ("es", "en"):
         raise ValueError("language debe ser es o en.")
     for field in ("scope", "sources", "participants", "criteria", "evaluation", "safety_review"):
@@ -42,6 +51,12 @@ def validate(case):
         raise ValueError("Modalidad realizada desconocida.")
     if case["evaluation"].get("requested") not in (*MODES, None):
         raise ValueError("Modalidad requerida desconocida.")
+    evaluation = case["evaluation"]
+    check_optional(evaluation, {"primary": str, "accompanied_review": dict}, "evaluation")
+    check_optional(evaluation.get("accompanied_review") or {}, {
+        "reviewer": str, "case_version": str, "safety_reviewed": bool,
+        "safety_disagreement_open": bool,
+    }, "evaluation.accompanied_review")
     for key, source in case["sources"].items():
         if not key or not documented(source, ("kind", "reference", "location", "date", "access")):
             raise ValueError(f"Referencia incompleta en sources.{key}.")
@@ -59,11 +74,11 @@ def validate(case):
             "proposed", "confirmed", "pending"
         ):
             raise ValueError(f"Respuesta o estado desconocido en {key}.")
-        refs = row.get("source_ids", [])
-        if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
-            raise ValueError(f"source_ids debe ser una lista de IDs en {key}.")
-        if len(set(refs)) != len(refs) or not set(refs) <= case["sources"].keys():
-            raise ValueError(f"Referencias duplicadas o desconocidas en {key}.")
+        check_source_ids(row, case["sources"], key)
+        check_optional(row, {
+            "anchor": str, "confirmed_by": str, "reviewed_by": str, "case_version": str,
+            "rationale": str, "review_notes": str, "disagreement_open": bool,
+        }, key)
         if "panel" in row and not isinstance(row["panel"], dict):
             raise ValueError(f"panel debe ser un objeto en {key}.")
         if row.get("status") == "confirmed" and row.get("answer") is None:
@@ -71,11 +86,37 @@ def validate(case):
     safety = case["safety_review"]
     if safety.get("outcome", "pending") not in SAFETY:
         raise ValueError("Salida de Seguridad desconocida.")
+    check_optional(safety, {"reviewer": str, "case_version": str, "reason": str,
+                            "scope": str, "scenarios": list, "conditions": list}, "safety_review")
+    for section in ("scenarios", "conditions"):
+        for index, row in enumerate(safety.get(section) or []):
+            field = f"safety_review.{section}[{index}]"
+            if not isinstance(row, dict):
+                raise ValueError(f"{field} debe ser un objeto.")
+            check_source_ids(row, case["sources"], field)
+            check_optional(row, {"objection_open": bool}, field)
     decision = case.get("institutional_decision")
     if decision is not None and not documented(decision, ("authority", "decision", "next_steps",
                                                           "responsible", "deadline", "proof")):
         raise ValueError("La decisión institucional registrada requiere autoridad, medidas y prueba.")
     return case
+
+
+def check_optional(record, fields, location):
+    for field, expected in fields.items():
+        if record.get(field) is not None and type(record[field]) is not expected:
+            raise ValueError(f"Formato inválido en {location}.{field}.")
+    for field in ("scenarios", "conditions"):
+        if field in fields and field in record and record[field] is None:
+            raise ValueError(f"{location}.{field} debe ser una lista.")
+
+
+def check_source_ids(record, sources, location):
+    references = record.get("source_ids", [])
+    if not isinstance(references, list) or any(not isinstance(ref, str) for ref in references):
+        raise ValueError(f"source_ids debe ser una lista de IDs en {location}.")
+    if len(set(references)) != len(references) or not set(references) <= sources.keys():
+        raise ValueError(f"Referencias duplicadas o desconocidas en {location}.")
 
 
 def human(case, key):
@@ -125,14 +166,14 @@ def reviewed_safety(case):
     return "pending"
 
 
-def assessment(case, include_internal=False):
+def assessment(case, include_internal=False, *, include_profile=True):
     validate(case)
     evaluation, scope = case["evaluation"], case["scope"]
     rows, sources = case["criteria"], set(case["sources"])
     version = case["case_version"]
     performed = evaluation.get("performed")
     safety = reviewed_safety(case)
-    accompanied = evaluation.get("accompanied_review", {})
+    accompanied = evaluation.get("accompanied_review") or {}
     severe_conflict = any(row.get("disagreement_open") and CRITERIA[key]["critical"]
                           for key, row in rows.items())
     must_panel = (
@@ -176,10 +217,11 @@ def assessment(case, include_internal=False):
         elif performed == "human_panel" and panel.get(key, {}).get("answer") != answer:
             pending[key] = "Completar el cierre del panel con este juicio."
         elif performed == "accompanied" and (
-            row.get("reviewed_by") != second or not documented(row, ("review_notes",))
+            not independent(human(case, second)) or row.get("reviewed_by") != second
+            or not documented(row, ("review_notes",))
         ):
             pending[key] = "Completar la segunda revisión de este criterio."
-        elif performed in ("self", "accompanied") and row.get("confirmed_by") != primary:
+        elif performed in ("self", "accompanied") and (not human(case, primary) or row.get("confirmed_by") != primary):
             pending[key] = "Registrar la confirmación de la persona evaluadora."
         else:
             answers[key] = answer
@@ -202,6 +244,7 @@ def assessment(case, include_internal=False):
     result = {
         "case_id": case["case_id"], "case_version": version, "versions": VERSIONS,
         "required_mode": required, "performed_mode": performed, "mode_closed": bool(modality),
+        "primary_relationship": human(case, primary).get("relationship"),
         "confirmed": len(answers), "total": len(CRITERIA), "pending": pending, "safety": safety,
         "safety_review": safety_record,
         "institutional_decision": case.get("institutional_decision"), "scope_documented": covered,
@@ -219,6 +262,6 @@ def assessment(case, include_internal=False):
         state = "emittable"
     result["state"] = state
     result["group_progress"] = group_progress
-    if state == "emittable" or (state == "internal" and include_internal):
+    if include_profile and (state == "emittable" or (state == "internal" and include_internal)):
         result["profile"] = calculate(answers)
     return result

@@ -7,7 +7,7 @@ from .maths import CRITERIA, FACTORS, calculate
 
 
 def explore(case, plan):
-    status = assessment(case)
+    status = assessment(case, include_profile=False)
     if not status["scope_documented"] or not status["pending"] or status["safety"] == "stop":
         raise ValueError("Los escenarios requieren alcance documentado, pendientes y ausencia de una orden de detener.")
     if not isinstance(plan, dict) or not isinstance(plan.get("options"), dict):
@@ -18,7 +18,7 @@ def explore(case, plan):
         raise ValueError("Explicar la hipótesis e indicar opciones para todos los pendientes.")
     for choices in options.values():
         if (not isinstance(choices, list) or not choices or
-            any(choice not in FACTORS for choice in choices) or len(set(choices)) != len(choices)):
+            any(not isinstance(choice, str) or choice not in FACTORS for choice in choices) or len(set(choices)) != len(choices)):
             raise ValueError("Opciones inválidas o repetidas.")
     exclusions = plan.get("exclude", [])
     if not isinstance(exclusions, list) or any(
