@@ -1,0 +1,52 @@
+name: Paquetes de directorios
+on:
+  pull_request:
+  push:
+    branches: [main, 'distribution/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install 'jsonschema==4.26.0'
+      - name: Obtener referencias oficiales
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 https://agent-plugins.org/schemas/1.0.0/plugin.schema.json -o "$RUNNER_TEMP/openai-plugin.schema.json"
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/cursor/plugin-template/46216072ac5750f782f95bb325b4d12b7c3ae9c9/scripts/validate-template.mjs -o "$RUNNER_TEMP/cursor-validate.mjs"
+          printf '%s\n' \
+            "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883  $RUNNER_TEMP/openai-plugin.schema.json" \
+            "826f55f546ce59500a6e3d7d32a15d90f3373cecc3b41486e75ae28b60647a4a  $RUNNER_TEMP/cursor-validate.mjs" |
+            sha256sum --check --strict
+      - run: python tools/marketplaces.py --check
+      - run: python tools/marketplaces.py
+      - name: Probar plugins y Skills CLI
+        run: |
+          python tools/check_marketplaces.py --openai-schema "$RUNNER_TEMP/openai-plugin.schema.json" \
+            --cursor-validator "$RUNNER_TEMP/cursor-validate.mjs" --npx
+      - name: Validar con Claude Code
+        shell: bash
+        run: |
+          claude_check="$RUNNER_TEMP/prisma-claude-tools"
+          npm install --prefix "$claude_check" --ignore-scripts --no-audit --no-fund @anthropic-ai/claude-code@2.1.347
+          CLAUDE_CONFIG_DIR="$RUNNER_TEMP/prisma-claude-config" CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+            "$claude_check/node_modules/@anthropic-ai/claude-code-linux-x64/claude" plugin validate dist/marketplaces/plugins/anthropic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prisma-skills-marketplaces
+          path: |
+            dist/marketplaces/*.zip
+            dist/marketplaces/SHA256SUMS
+          if-no-files-found: error

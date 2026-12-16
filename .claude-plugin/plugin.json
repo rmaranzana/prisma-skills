@@ -1,0 +1,24 @@
+{
+  "name": "prisma-skills",
+  "version": "1.0.0",
+  "author": {
+    "name": "Rodrigo Maranzana"
+  },
+  "description": "Six skills for teachers, school leaders, and technical teams to design, assess, improve, audit, and compare AI uses in education. Turn evidence into a traceable case file with the PRISMA rubric and examine protection and equity with PRISMAX. A local Python engine computes the published scores when script execution is available. When it is unavailable, the skills help prepare evidence for offline calculation. People confirm judgments, review safety, and retain authority over educational decisions.",
+  "homepage": "https://github.com/rmaranzana/prisma-skills",
+  "repository": "https://github.com/rmaranzana/prisma-skills",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "education",
+    "ai-assessment",
+    "evidence",
+    "safety",
+    "equity",
+    "prisma",
+    "agent-skills"
+  ],
+  "icon": "./media/plugin-icon.png",
+  "documentationUrl": "https://github.com/rmaranzana/prisma-skills/blob/main/docs/quickstart.en.md",
+  "supportUrl": "https://github.com/rmaranzana/prisma-skills/issues",
+  "privacyPolicyUrl": "https://github.com/rmaranzana/prisma-skills/blob/main/docs/privacy.md"
+}

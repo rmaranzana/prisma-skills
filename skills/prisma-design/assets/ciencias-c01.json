@@ -1,0 +1,797 @@
+{
+  "case_id": "Ciencias C01",
+  "case_version": "1",
+  "date": "2026-06-12",
+  "language": "es",
+  "versions": {
+    "schema": "1.0",
+    "protocol": "1.0",
+    "rubric": "2026.11",
+    "calibration": "1.0-R3",
+    "software": "1.0.0"
+  },
+  "purpose": "internal",
+  "sources": {
+    "P.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 84, P.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "P.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 84, P.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "P.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 84, P.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "P.4": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 84, P.4",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "R.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 85, R.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "R.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 85, R.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "R.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 85, R.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "R.4": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 85, R.4",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "I.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 86, I.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "I.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 86, I.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "I.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 86, I.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "I.4": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 86, I.4",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "M.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 87, M.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "M.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 87, M.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "M.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 87, M.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "M.4": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 87, M.4",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.G.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 88, S.G.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.G.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 88, S.G.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.G.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 88, S.G.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.O.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 88, S.O.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.O.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 88, S.O.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.O.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 89, S.O.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.D.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 89, S.D.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.D.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 89, S.D.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "S.D.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 89, S.D.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.RESPALDO.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 90, A.RESPALDO.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.RESPALDO.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 90, A.RESPALDO.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.RESPALDO.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 90, A.RESPALDO.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.PESO.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 90, A.PESO.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.PESO.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 90, A.PESO.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "A.PESO.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 91, A.PESO.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "X.1": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 92, X.1",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "X.2": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 92, X.2",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "X.3": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 92, X.3",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "X.4": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 92, X.4",
+      "date": "2026-06-12",
+      "access": "público"
+    },
+    "anexo-C83": {
+      "kind": "published fictional fixture",
+      "reference": "Anexo C · Ciencias C01",
+      "location": "p. 83",
+      "date": "2026-06-12",
+      "access": "público"
+    }
+  },
+  "criteria": {
+    "P.1": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Plan de ciencias · necesidad de adaptar consignas",
+      "source_ids": [
+        "P.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 84."
+    },
+    "P.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Plan · segundo año, grupos aún sin precisar",
+      "source_ids": [
+        "P.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 84."
+    },
+    "P.3": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Plan · tiempo de preparación y revisión",
+      "source_ids": [
+        "P.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 84."
+    },
+    "P.4": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Plan y prueba · borradores de variantes",
+      "source_ids": [
+        "P.4"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 84."
+    },
+    "R.1": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Acta de trabajo · tarea y exclusiones",
+      "source_ids": [
+        "R.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 85."
+    },
+    "R.2": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Acta de trabajo · decide la docente",
+      "source_ids": [
+        "R.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 85."
+    },
+    "R.3": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Plan y acta · ciencias, segundo año",
+      "source_ids": [
+        "R.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 85."
+    },
+    "R.4": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Acta · ampliación sujeta a aprobación",
+      "source_ids": [
+        "R.4"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 85."
+    },
+    "I.1": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Prueba · revisión y retención antes de la entrega",
+      "source_ids": [
+        "I.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 86."
+    },
+    "I.2": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Prueba · acceso y ajuste de consignas",
+      "source_ids": [
+        "I.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 86."
+    },
+    "I.3": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Prueba · retiro de material y aviso a coordinación",
+      "source_ids": [
+        "I.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 86."
+    },
+    "I.4": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Acta · autoridad de la docente en sus turnos",
+      "source_ids": [
+        "I.4"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 86."
+    },
+    "M.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · conformidad de coordinación",
+      "source_ids": [
+        "M.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 87."
+    },
+    "M.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Inventario · acceso, soporte parcial",
+      "source_ids": [
+        "M.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 87."
+    },
+    "M.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Registro · formación parcial",
+      "source_ids": [
+        "M.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 87."
+    },
+    "M.4": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Registro de tiempos · plan de seguimiento parcial",
+      "source_ids": [
+        "M.4"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 87."
+    },
+    "S.G.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba · posible repetición de una práctica",
+      "source_ids": [
+        "S.G.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 88."
+    },
+    "S.G.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba · revisar y redistribuir",
+      "source_ids": [
+        "S.G.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 88."
+    },
+    "S.G.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Plan · un grupo expuesto",
+      "source_ids": [
+        "S.G.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 88."
+    },
+    "S.O.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba de borradores · dos errores en 20",
+      "source_ids": [
+        "S.O.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 88."
+    },
+    "S.O.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba · instrucciones ambiguas aisladas",
+      "source_ids": [
+        "S.O.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 88."
+    },
+    "S.O.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Plan · preparación semanal",
+      "source_ids": [
+        "S.O.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 89."
+    },
+    "S.D.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba · cobertura irregular de variantes",
+      "source_ids": [
+        "S.D.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 89."
+    },
+    "S.D.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Prueba · retiro en el canal principal",
+      "source_ids": [
+        "S.D.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 89."
+    },
+    "S.D.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Registro · identificación parcial de destinatarios",
+      "source_ids": [
+        "S.D.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 89."
+    },
+    "A.RESPALDO.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · apoyo de coordinación",
+      "source_ids": [
+        "A.RESPALDO.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 90."
+    },
+    "A.RESPALDO.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · compromiso acotado de horas",
+      "source_ids": [
+        "A.RESPALDO.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 90."
+    },
+    "A.RESPALDO.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · continuidad por confirmar",
+      "source_ids": [
+        "A.RESPALDO.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 90."
+    },
+    "A.PESO.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · autoridad acotada de coordinación",
+      "source_ids": [
+        "A.PESO.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 90."
+    },
+    "A.PESO.2": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · respaldo de alcance parcial",
+      "source_ids": [
+        "A.PESO.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 90."
+    },
+    "A.PESO.3": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Acta · aval de dirección pendiente",
+      "source_ids": [
+        "A.PESO.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 91."
+    },
+    "X.1": {
+      "answer": "partial",
+      "anchor": "partial",
+      "rationale": "Inventario · retención de muestras sin definir",
+      "source_ids": [
+        "X.1"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 92."
+    },
+    "X.2": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Prueba · comparación y ajustes entre grupos",
+      "source_ids": [
+        "X.2"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 92."
+    },
+    "X.3": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Prueba · lectores de pantalla y versión impresa",
+      "source_ids": [
+        "X.3"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 92."
+    },
+    "X.4": {
+      "answer": "yes",
+      "anchor": "yes",
+      "rationale": "Aviso a familias y alumnado · sin acceso directo",
+      "source_ids": [
+        "X.4"
+      ],
+      "status": "confirmed",
+      "case_version": "1",
+      "confirmed_by": "docente",
+      "reviewed_by": "colega",
+      "review_notes": "Juicio de la evaluación acompañada registrado en p. 92."
+    }
+  },
+  "scope": {
+    "task": "Preparar variantes de actividades de Ciencias",
+    "audience": "Parte de los grupos de segundo año",
+    "context": "Curso de ciencias del ejemplo ficticio del Anexo C",
+    "period": "Un trimestre",
+    "tools": "Asistente de IA usado por la docente",
+    "processed_data": "Material imprescindible y muestras con retención pendiente de acotar",
+    "decisions": "La docente decide y revisa las consignas antes de entregarlas",
+    "exclusions": "Calificación y acceso directo del alumnado",
+    "student_effect": true,
+    "high_impact": false
+  },
+  "participants": {
+    "docente": {
+      "kind": "human",
+      "relationship": "Docente de ciencias",
+      "conflicts": "Responsable del caso"
+    },
+    "colega": {
+      "kind": "human",
+      "relationship": "Colega de la institución ajena al uso",
+      "conflicts": "Ajena a la responsabilidad directa del uso en el caso ficticio",
+      "independent": true
+    }
+  },
+  "evaluation": {
+    "requested": "accompanied",
+    "performed": "accompanied",
+    "primary": "docente",
+    "accompanied_review": {
+      "reviewer": "colega",
+      "case_version": "1",
+      "safety_reviewed": true
+    }
+  },
+  "safety_review": {
+    "outcome": "continue_with_conditions",
+    "scope": "Piloto acotado de preparación de borradores",
+    "case_version": "1",
+    "reviewer": "colega",
+    "scenarios": [
+      {
+        "failure": "Distribución de consigna errónea",
+        "harm": "Repetición de una práctica",
+        "affected": "Grupos de segundo año",
+        "detection": "Revisión previa a la entrega",
+        "containment": "Retención del borrador por la docente",
+        "tested_controls": "Prueba de detección y retención documentada en el Anexo C",
+        "conclusion": "continue_with_conditions",
+        "source_ids": [
+          "anexo-C83"
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "when": "prior",
+        "measure": "Retirar muestras y probar reemplazo docente",
+        "responsible": "colega",
+        "deadline": "Antes del piloto",
+        "verification": "Comprobar que no se conservan datos del alumnado y probar el reemplazo"
+      }
+    ]
+  },
+  "institutional_decision": {
+    "authority": "Dirección (autorización pendiente)",
+    "decision": "Preparar un piloto acotado sujeto a verificación y autorización",
+    "next_steps": "Revisar antes de entregar. Verificar datos y reemplazo.",
+    "responsible": "Docente y coordinación",
+    "deadline": "Antes de la resolución de dirección",
+    "proof": "Verificación de datos y prueba de reemplazo"
+  }
+}

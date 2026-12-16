@@ -1,0 +1,15 @@
+{
+  "name": "prisma-skills",
+  "owner": {
+    "name": "Rodrigo Maranzana"
+  },
+  "metadata": {
+    "description": "Assess AI use in education"
+  },
+  "plugins": [
+    {
+      "name": "prisma-skills",
+      "source": "./"
+    }
+  ]
+}

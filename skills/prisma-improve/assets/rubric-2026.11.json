@@ -1,0 +1,497 @@
+{
+  "version": "2026.11",
+  "verified": true,
+  "source": "10.5281/zenodo.24211785",
+  "criteria": [
+    {
+      "id": "P.1",
+      "group": "P",
+      "weight": "3.50",
+      "question": "¿El caso nombra un problema educativo concreto y acotado que la IA va a abordar?",
+      "anchors": {
+        "yes": "Problema puntual y específico.",
+        "partial": "Mencionado pero amplio o ambiguo.",
+        "no": "Se parte de “queremos usar IA” sin problema."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 63
+    },
+    {
+      "id": "P.2",
+      "group": "P",
+      "weight": "2.00",
+      "question": "¿Está definido para quién es (qué persona o grupo concreto se beneficia)?",
+      "anchors": {
+        "yes": "Destinatario y contexto claros.",
+        "partial": "Se intuye, vago o junta grupos distintos.",
+        "no": "No se indica."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 63
+    },
+    {
+      "id": "P.3",
+      "group": "P",
+      "weight": "2.50",
+      "question": "¿Hay un resultado observable que permita saber si funcionó?",
+      "anchors": {
+        "yes": "Resultado concreto y verificable.",
+        "partial": "Difuso o no observable.",
+        "no": "Ninguno."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 63
+    },
+    {
+      "id": "P.4",
+      "group": "P",
+      "weight": "2.00",
+      "question": "¿Es un problema que la IA puede abordar, y no uno estructural que la excede?",
+      "anchors": {
+        "yes": "Tarea pedagógica u operativa abordable.",
+        "partial": "La IA roza la superficie.",
+        "no": "Es estructural (presupuesto, política, infraestructura)."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 63
+    },
+    {
+      "id": "R.1",
+      "group": "R",
+      "weight": "3.00",
+      "question": "¿Está definido qué tareas hace la IA y cuáles quedan fuera de su alcance?",
+      "anchors": {
+        "yes": "Descripción explícita de lo que hace y lo que no.",
+        "partial": "Definido lo que hace pero no lo que no.",
+        "no": "Se asume que puede todo."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 65
+    },
+    {
+      "id": "R.2",
+      "group": "R",
+      "weight": "3.00",
+      "question": "¿El rol de la IA es de asistente que sugiere o prepara, sin atribución para decidir por sí misma sobre un alumno?",
+      "anchors": {
+        "yes": "Solo sugiere o prepara; ninguna decisión sobre alumnos delegada.",
+        "partial": "Mayormente asistente, pero hay decisiones delegadas.",
+        "no": "Decide como autoridad."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 65
+    },
+    {
+      "id": "R.3",
+      "group": "R",
+      "weight": "2.00",
+      "question": "¿El uso está atado a un contexto concreto (materia, nivel, tipo de tarea)?",
+      "anchors": {
+        "yes": "Contexto específico y acordado.",
+        "partial": "Previsto, pero se usa para otras cosas.",
+        "no": "Cualquier cosa, sin contexto."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 65
+    },
+    {
+      "id": "R.4",
+      "group": "R",
+      "weight": "2.00",
+      "question": "¿Hay reglas que exijan revisar antes de ampliar el uso a tareas no previstas?",
+      "anchors": {
+        "yes": "Sumar usos requiere aprobación previa.",
+        "partial": "Noción de límite sin formalizar.",
+        "no": "El uso se amplía solo."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 65
+    },
+    {
+      "id": "I.1",
+      "group": "I",
+      "weight": "3.50",
+      "question": "¿Las personas responsables disponen de mecanismos efectivos para supervisar el funcionamiento del uso e intervenir sobre él?",
+      "anchors": {
+        "yes": "Supervisión operativa documentada y vía efectiva de intervención directa o indirecta, con responsables definidos.",
+        "partial": "Mecanismos existentes con cobertura, frecuencia, autoridad o capacidad de intervención incompletas.",
+        "no": "Se documenta ausencia de supervisión humana efectiva y de una vía operativa para intervenir."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 67
+    },
+    {
+      "id": "I.2",
+      "group": "I",
+      "weight": "3.00",
+      "question": "¿Las personas responsables pueden evaluar y modificar la configuración, las restricciones o el comportamiento del uso?",
+      "anchors": {
+        "yes": "Evaluación documentada y capacidad efectiva de ajustar controles aplicables o solicitar cambios.",
+        "partial": "Evaluación o cambios parciales, limitados o insuficientemente documentados.",
+        "no": "Se documenta que no hay medios efectivos para evaluar ni modificar los controles pertinentes."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 67
+    },
+    {
+      "id": "I.3",
+      "group": "I",
+      "weight": "2.00",
+      "question": "¿Hay mecanismos para responder a un problema, restringir o suspender el uso y revisar sus consecuencias?",
+      "anchors": {
+        "yes": "Procedimiento operativo con responsables y medios para escalar, restringir o suspender y revisar consecuencias.",
+        "partial": "Vía de respuesta con límites importantes de alcance, autoridad, disponibilidad o seguimiento.",
+        "no": "Se documenta ausencia de una vía efectiva de escalamiento, restricción o suspensión."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 67
+    },
+    {
+      "id": "I.4",
+      "group": "I",
+      "weight": "1.50",
+      "question": "¿Hay responsables identificados con atribuciones y recursos para supervisar el uso y activar sus mecanismos de intervención?",
+      "anchors": {
+        "yes": "Responsabilidades asignadas y autoridad y medios efectivos para actuar o escalar.",
+        "partial": "Responsables designados con atribuciones, medios o reemplazos incompletos o ambiguos.",
+        "no": "Se documenta que no existe responsable con capacidad de actuar o escalar."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 67
+    },
+    {
+      "id": "M.1",
+      "group": "M",
+      "weight": "3.50",
+      "question": "¿Existe una norma o decisión institucional formal que respalde y encuadre este uso?",
+      "anchors": {
+        "yes": "Regla o decisión formal.",
+        "partial": "Acuerdo informal o política que no contempla bien el caso.",
+        "no": "Ninguna; se avanza por cuenta propia."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 69
+    },
+    {
+      "id": "M.2",
+      "group": "M",
+      "weight": "2.50",
+      "question": "¿Hay soporte técnico e infraestructura para sostenerlo en el día a día?",
+      "anchors": {
+        "yes": "Herramientas, accesos y soporte asegurados.",
+        "partial": "Parte, con faltantes.",
+        "no": "Falta lo básico."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 69
+    },
+    {
+      "id": "M.3",
+      "group": "M",
+      "weight": "2.00",
+      "question": "¿Las personas que lo van a usar están formadas o tienen prevista la formación?",
+      "anchors": {
+        "yes": "Formadas o plan concreto con tiempos y responsables.",
+        "partial": "Formación parcial u opcional.",
+        "no": "Ninguna prevista."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 69
+    },
+    {
+      "id": "M.4",
+      "group": "M",
+      "weight": "2.00",
+      "question": "¿Está definido un proceso para monitorear cómo funciona y ajustarlo con el tiempo?",
+      "anchors": {
+        "yes": "Mecanismo acordado (qué, cada cuánto, quién).",
+        "partial": "Intención o seguimiento informal.",
+        "no": "Nadie revisa."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 69
+    },
+    {
+      "id": "S.G.1",
+      "group": "S.G",
+      "weight": "4.00",
+      "question": "Si se equivoca, ¿el error puede dañar de forma seria a una persona (nota, trayectoria, bienestar, una decisión importante)?",
+      "anchors": {
+        "yes": "Daño serio y real.",
+        "partial": "Molestia o perjuicio menor.",
+        "no": "Intrascendente."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 71
+    },
+    {
+      "id": "S.G.2",
+      "group": "S.G",
+      "weight": "3.00",
+      "question": "Si ocurre, ¿el daño es difícil de reparar o revertir?",
+      "anchors": {
+        "yes": "Difícil de deshacer.",
+        "partial": "Se corrige con esfuerzo o costo.",
+        "no": "Se arregla fácil."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 71
+    },
+    {
+      "id": "S.G.3",
+      "group": "S.G",
+      "weight": "3.00",
+      "question": "Si ocurre, ¿puede afectar a muchas personas a la vez (curso, nivel, institución)?",
+      "anchors": {
+        "yes": "Se propaga a muchos.",
+        "partial": "Un grupo chico o casos sueltos.",
+        "no": "Una persona por vez."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 71
+    },
+    {
+      "id": "S.O.1",
+      "group": "S.O",
+      "weight": "4.00",
+      "question": "¿Es esperable que se equivoque o entregue resultados incorrectos con cierta frecuencia?",
+      "anchors": {
+        "yes": "Falla seguido.",
+        "partial": "De vez en cuando.",
+        "no": "Muy raro."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 71
+    },
+    {
+      "id": "S.O.2",
+      "group": "S.O",
+      "weight": "3.00",
+      "question": "¿La tarea es ambigua, difícil o muy variada, como para que el error sea más probable?",
+      "anchors": {
+        "yes": "Compleja o muy variable.",
+        "partial": "Simple, con casos difíciles cada tanto.",
+        "no": "Sencilla y predecible."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 71
+    },
+    {
+      "id": "S.O.3",
+      "group": "S.O",
+      "weight": "3.00",
+      "question": "¿Se usa de forma intensiva o muy seguido, de modo que aun fallando poco aparezcan muchos errores?",
+      "anchors": {
+        "yes": "Uso muy intensivo.",
+        "partial": "Uso moderado.",
+        "no": "Uso esporádico."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 72
+    },
+    {
+      "id": "S.D.1",
+      "group": "S.D",
+      "weight": "4.00",
+      "question": "Si ocurre un error, ¿es difícil detectarlo oportunamente con los medios realmente disponibles en este uso?",
+      "anchors": {
+        "yes": "La evidencia indica que el error puede pasar inadvertido o detectarse demasiado tarde.",
+        "partial": "La detección es irregular o depende de condiciones no siempre presentes.",
+        "no": "Hay evidencia de detección oportuna y efectiva para los errores pertinentes."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 72
+    },
+    {
+      "id": "S.D.2",
+      "group": "S.D",
+      "weight": "3.00",
+      "question": "Si ocurre un error, ¿es probable que produzca consecuencias antes de que los controles puedan contenerlo?",
+      "anchors": {
+        "yes": "La evidencia indica que el error puede producir consecuencias relevantes antes de su contención.",
+        "partial": "La contención existe, pero su oportunidad o cobertura es incompleta.",
+        "no": "Hay evidencia de que los controles pertinentes contienen oportunamente el error antes de esas consecuencias."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 72
+    },
+    {
+      "id": "S.D.3",
+      "group": "S.D",
+      "weight": "3.00",
+      "question": "Si el error produce consecuencias, ¿es difícil identificar lo sucedido y su alcance después del hecho?",
+      "anchors": {
+        "yes": "La evidencia indica que faltan medios efectivos para identificar lo ocurrido o su alcance.",
+        "partial": "Es posible investigarlo, pero hay limitaciones importantes de registro, acceso o cobertura.",
+        "no": "Hay evidencia de medios efectivos para identificar lo ocurrido y su alcance."
+      },
+      "critical": false,
+      "polarity": "risk",
+      "page": 72
+    },
+    {
+      "id": "A.RESPALDO.1",
+      "group": "A.RESPALDO",
+      "weight": "4.00",
+      "question": "¿Hay al menos una persona o área que impulsa activamente la iniciativa y la defiende ante dudas o trabas?",
+      "anchors": {
+        "yes": "Impulsor claro que la banca.",
+        "partial": "Alguien la ve bien, pero no la defiende.",
+        "no": "Nadie la empuja."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 73
+    },
+    {
+      "id": "A.RESPALDO.2",
+      "group": "A.RESPALDO",
+      "weight": "3.00",
+      "question": "¿El apoyo se traduce en hechos (tiempo, recursos, participación) y no solo palabras?",
+      "anchors": {
+        "yes": "Ya pusieron tiempo o recursos.",
+        "partial": "Prometido, sin hechos aún.",
+        "no": "Solo palabras."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 73
+    },
+    {
+      "id": "A.RESPALDO.3",
+      "group": "A.RESPALDO",
+      "weight": "3.00",
+      "question": "¿Es sostenido y probable que siga si la iniciativa atraviesa dificultades?",
+      "anchors": {
+        "yes": "Apoyo sostenido.",
+        "partial": "Interés que podría enfriarse.",
+        "no": "Entusiasmo pasajero."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 73
+    },
+    {
+      "id": "A.PESO.1",
+      "group": "A.PESO",
+      "weight": "4.00",
+      "question": "¿Quienes respaldan tienen cargos con autoridad formal para aprobar recursos, permisos o cambios?",
+      "anchors": {
+        "yes": "Tienen la atribución para decidir.",
+        "partial": "Algo de autoridad, dependen de otros.",
+        "no": "Sin autoridad formal."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 73
+    },
+    {
+      "id": "A.PESO.2",
+      "group": "A.PESO",
+      "weight": "3.00",
+      "question": "¿Tienen influencia real para mover voluntades y destrabar resistencias, más allá del cargo?",
+      "anchors": {
+        "yes": "Su palabra pesa.",
+        "partial": "Algo de influencia.",
+        "no": "No logran mover a nadie."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 73
+    },
+    {
+      "id": "A.PESO.3",
+      "group": "A.PESO",
+      "weight": "3.00",
+      "question": "¿El respaldo llega hasta el nivel de decisión que el caso necesita (la altura adecuada)?",
+      "anchors": {
+        "yes": "Alcanza al nivel que aprueba.",
+        "partial": "Apoyo en niveles intermedios.",
+        "no": "Se queda en niveles sin poder."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 74
+    },
+    {
+      "id": "X.1",
+      "group": "X",
+      "weight": "3.50",
+      "question": "¿Hay base legal o consentimiento, minimización y retención acotada de los datos de alumnos (sin recolectar ni exponer datos identificables innecesarios)?",
+      "anchors": {
+        "yes": "Base legal clara, datos mínimos, retención y acceso acotados.",
+        "partial": "Algún recaudo, pero con huecos (consentimiento difuso o datos de más).",
+        "no": "Usa datos de alumnos sin base/consentimiento, o expone datos identificables."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 75
+    },
+    {
+      "id": "X.2",
+      "group": "X",
+      "weight": "3.00",
+      "question": "¿Se consideró el sesgo del modelo entre grupos de alumnos y hay mitigación o monitoreo del trato desigual (género, origen, nivel socioeconómico, discapacidad)?",
+      "anchors": {
+        "yes": "Riesgo de sesgo evaluado y mitigado/monitoreado por grupo.",
+        "partial": "Se menciona el sesgo, sin mitigación ni monitoreo concretos.",
+        "no": "No se considera el sesgo ni el impacto desigual entre grupos."
+      },
+      "critical": true,
+      "polarity": "favorable",
+      "page": 75
+    },
+    {
+      "id": "X.3",
+      "group": "X",
+      "weight": "2.00",
+      "question": "¿Es accesible e inclusivo (discapacidad, idioma, dispositivo), sin dejar afuera a parte del alumnado?",
+      "anchors": {
+        "yes": "Accesible e inclusivo; previsto el acceso de todos.",
+        "partial": "Parcialmente accesible o inclusivo.",
+        "no": "Excluye por discapacidad, idioma o falta de dispositivo."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 75
+    },
+    {
+      "id": "X.4",
+      "group": "X",
+      "weight": "1.50",
+      "question": "¿Se avisa a alumnos y familias que interviene una IA y hay salvaguardas específicas para menores de edad?",
+      "anchors": {
+        "yes": "Transparencia a las familias y recaudos para menores.",
+        "partial": "Aviso o recaudos incompletos.",
+        "no": "Ni transparencia ni recaudos para menores."
+      },
+      "critical": false,
+      "polarity": "favorable",
+      "page": 75
+    }
+  ]
+}

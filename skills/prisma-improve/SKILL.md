@@ -39,4 +39,4 @@ python scripts/prisma.py status --input expediente.json
 python scripts/prisma.py report --input expediente.json --output informe.md
 ```
 
-Si un comando devuelve error, conservá el archivo original y corregí los datos con la persona evaluadora. Sin Python o sin filesystem, ofrecé entrevista y expediente en el formato disponible y marcá el cálculo como pendiente de ejecución. Respondé en el idioma de la persona. Los identificadores y anclas de la rúbrica conservan el original en español.
+Si un comando devuelve error, conservá el archivo original y corregí los datos con la persona evaluadora. Si Python, los archivos de la Skill o un permiso de ejecución faltan, indicá qué impidió ejecutar el motor. Prepará la evidencia y el expediente para el cálculo local. Mostrá puntajes y categorías solo cuando procedan de una ejecución válida con ese expediente. El caso C01 es una prueba de instalación. Respondé en el idioma de la persona. Los identificadores y anclas de la rúbrica conservan el original en español.
