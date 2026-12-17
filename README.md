@@ -4,6 +4,7 @@
 
 [![Release de GitHub](https://img.shields.io/github/v/release/rmaranzana/prisma-skills)](https://github.com/rmaranzana/prisma-skills/releases/latest)
 [![CI de GitHub](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml)
+[![Seis Skills en Skills.sh](https://img.shields.io/badge/Skills.sh-6%20skills-24292f)](docs/distribution.md#skillssh)
 
 [English](README.en.md) · [Inicio rápido](docs/quickstart.md) · [Descargas](https://github.com/rmaranzana/prisma-skills/releases) · [Libro oficial](https://doi.org/10.5281/zenodo.24211785)
 
