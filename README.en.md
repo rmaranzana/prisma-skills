@@ -4,7 +4,6 @@
 
 [![Release de GitHub](https://img.shields.io/github/v/release/rmaranzana/prisma-skills)](https://github.com/rmaranzana/prisma-skills/releases/latest)
 [![CI de GitHub](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rmaranzana/prisma-skills/actions/workflows/ci.yml)
-[![Skills.sh · seis fichas](https://img.shields.io/badge/Skills.sh-6%20skills-24292f)](docs/distribution.md#skillssh)
 
 [Español](README.md) · [Quick start](docs/quickstart.en.md) · [Downloads](https://github.com/rmaranzana/prisma-skills/releases) · [Official book](https://doi.org/10.5281/zenodo.24211785)
 
@@ -29,7 +28,7 @@ The local engine supports Python 3.11–3.14. Scoring requires no account, conne
 
 ## Install from the repository
 
-With Node.js and npm, run the command from your project and choose your agent. This uses GitHub’s default branch and requires its generated resources. The published v1.0.0 release provides standalone ZIPs.
+With Node.js and npm, run the command from your project and choose your agent. We verified this installation from GitHub’s default branch. It installs the six Skills with the engine and rubric. The v1.0.0 release also provides standalone ZIPs.
 
 ```sh
 npx skills add rmaranzana/prisma-skills
@@ -41,6 +40,6 @@ With Claude Code 2.1.275 or later, the repository can act as a marketplace once 
 /plugin install prisma-skills --marketplace rmaranzana/prisma-skills
 ```
 
-See the Skills.sh listings, OpenAI, Anthropic and Cursor packages, and client validation results. [Distribution guide](docs/distribution.md)
+See the Skills.sh catalog status, OpenAI, Anthropic and Cursor packages, and client validation results. [Distribution guide](docs/distribution.md)
 
 Original code is MIT-licensed. Methodological content adapted from the book remains under CC BY 4.0. [Attribution](NOTICE.md) · [Methodology](docs/methodology-conformance.md) · [Privacy](docs/privacy.md)

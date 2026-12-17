@@ -17,18 +17,11 @@ Los paquetes incluyen el [icono prismático](../media/plugin-icon.png), el [arch
 
 ## Skills.sh
 
-El 16 de diciembre de 2026, las seis fichas devolvieron HTTP 200 y un título con el identificador de la Skill y el repositorio correspondiente. Cada ficha puede abrirse desde esta tabla.
+El 17 de diciembre de 2026, las seis URLs de detalle mostraron «404» y un aviso de que la Skill no estaba disponible en el repositorio. El servidor respondió HTTP 200 y el HTML contenía el título esperado. La disponibilidad se comprueba en el contenido visible de la ficha.
 
-| Skill | Ficha |
-|---|---|
-| prisma-audit | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prisma-audit) |
-| prisma-compare | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prisma-compare) |
-| prisma-design | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prisma-design) |
-| prisma-evaluate | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prisma-evaluate) |
-| prisma-improve | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prisma-improve) |
-| prismax-evaluate | [Skills.sh](https://www.skills.sh/rmaranzana/prisma-skills/prismax-evaluate) |
+El comando `npx skills add rmaranzana/prisma-skills` instala las seis carpetas completas directamente desde la rama principal de GitHub. Se comprobaron el cálculo, el informe de Ciencias C01 y el manejo de errores en cada carpeta instalada.
 
-El comando público `npx skills add rmaranzana/prisma-skills` instaló seis definiciones desde la rama principal. En ese estado, las carpetas instaladas carecían de scripts y archivos de la rúbrica. La candidata incorpora esos recursos y las seis instalaciones en el repositorio local reproducen C01 sin red. Una vez integrada la candidata, repetí el comando público en un proyecto vacío para verificar la ruta de extremo a extremo. La prueba de preparación desactivó la telemetría y no generó registros de instalación para impulsar la indexación. [Documentación de Skills CLI](https://www.skills.sh/docs)
+Vercel documenta que Skills.sh usa datos anónimos de instalaciones a través de Skills CLI para ordenar y dar visibilidad a las Skills. La documentación consultada carece de un procedimiento manual de alta para las seis fichas. [Documentación de Skills.sh](https://www.skills.sh/docs) · [Repositorio público](https://github.com/rmaranzana/prisma-skills)
 
 ## SkillsMP
 
@@ -40,7 +33,7 @@ Al integrar la candidata, repetí la búsqueda por autor y contrastá las rutas 
 
 | Entorno | Evidencia de esta candidata | Paso pendiente |
 |---|---|---|
-| Instalación para Codex mediante Skills CLI | Seis carpetas instaladas desde la candidata local. Los scripts instalados calculan y generan el informe sin red. | Repetir con la URL pública después de integrar la candidata. |
+| Instalación para Codex mediante Skills CLI | Seis carpetas instaladas desde GitHub. Los scripts instalados calculan y generan el informe sin red. | Confirmar la disponibilidad de las fichas en Skills.sh. |
 | Plugin OpenAI, ChatGPT y Codex | Manifiesto portable validado con el esquema oficial. Se probaron los scripts de las seis Skills dentro del ZIP extraído. Codex CLI en este entorno no mostró el catálogo temporal en su inventario. | Probar descubrimiento y ejecución desde una sesión del plugin en ChatGPT y Codex, con acceso a scripts. |
 | Anthropic | Claude Code instaló el catálogo local y mostró las seis Skills. Pasó el validador de Claude Code 2.1.347. Las seis Skills ejecutaron el motor desde la carpeta que instaló el cliente y desde el ZIP aislado. | Portal del directorio, escaneo y revisión. En Claude web o Cowork, confirmar que el entorno puede ejecutar los scripts. |
 | Cursor | El validador del template oficial pasó con el plugin individual dentro de un catálogo temporal. Sus seis Skills ejecutaron el motor en el ZIP extraído. | Instalar, descubrir y activar con Cursor en una cuenta habilitada. |
